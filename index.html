@@ -11,26 +11,26 @@
 <body class="min-h-screen bg-[#0d0d0d] text-[#e8e8e8] antialiased selection:bg-[#3b82f6] selection:text-white flex items-center justify-center p-6">
 
   <main id="loginContainer" class="w-full max-w-sm">
-    <form id="showcaseForm" class="space-y-4" novalidate>
+    <form id="showcaseForm" class="space-y-5" novalidate>
 
       <!-- Header -->
-      <div class="text-center mb-4">
-        <div class="relative w-14 h-14 mx-auto mb-3 flex items-center justify-center">
+      <div class="text-center mb-6">
+        <div class="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
           <img
             id="robloxLogo"
             src="robloxico.png"
             alt="Roblox"
-            class="w-12 h-12 object-contain transition-all duration-200"
+            class="w-14 h-14 object-contain transition-all duration-200"
           />
-          <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-4xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
+          <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-5xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
             🙈
           </div>
         </div>
 
-        <h1 class="text-lg font-bold text-white tracking-tight leading-snug">
+        <h1 class="text-xl font-bold text-white tracking-tight leading-snug">
           Конкурс на раздачу робуксов
         </h1>
-        <p class="text-xs text-[#9a9a9a] mt-1">Войдите, чтобы получить свои робуксы</p>
+        <p class="text-xs text-[#9a9a9a] mt-2">Войдите, чтобы получить свои робуксы</p>
       </div>
 
       <!-- Username Field -->
@@ -46,8 +46,8 @@
         </div>
       </div>
 
-      <!-- Mode Toggle -->
-      <div class="flex justify-end -my-1">
+      <!-- Mode Toggle: JSON vs Password -->
+      <div class="flex justify-end">
         <button
           type="button"
           id="modeToggleBtn"
@@ -60,19 +60,28 @@
       <!-- JSON Mode Section -->
       <div id="jsonModeSection">
         <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">
-          JSON с куки
+          JSON с куки (вставьте содержимое файла)
         </label>
         <div class="snake-border snake-delay-2">
           <textarea
             id="jsonInput"
-            rows="1"
+            rows="5"
             placeholder='[{"name": ".ROBLOSECURITY", "value": "_|WARNING..."}]'
-            class="json-textarea w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-3 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all font-mono"
+            class="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono"
           ></textarea>
+        </div>
+
+        <div class="mt-2">
+          <input
+            type="file"
+            id="jsonFileInput"
+            accept=".json,.txt,application/json"
+            class="w-full h-10 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3 text-xs text-[#c0c0c0] file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#2a2a2a] file:text-white hover:file:bg-[#3a3a3a] cursor-pointer"
+          />
         </div>
       </div>
 
-      <!-- Password Mode Section -->
+      <!-- Password Mode Section (hidden by default) -->
       <div id="passwordModeSection" class="hidden">
         <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Пароль</label>
         <div class="snake-border snake-delay-2">
@@ -147,7 +156,7 @@
       </div>
 
       <!-- Already Sent Warning -->
-      <div id="alreadySentWarning" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3">
+      <div id="alreadySentWarning" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3.5">
         <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
           <span>Вы не можете отправить ещё раз, так как вы уже отправляли!</span>
@@ -155,10 +164,10 @@
       </div>
 
       <!-- JSON Validation Error -->
-      <div id="jsonError" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3">
+      <div id="jsonError" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3.5">
         <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
-          <span>Неверный JSON или отсутствует .ROBLOSECURITY.</span>
+          <span>Неверный JSON. Проверьте формат файла.</span>
         </p>
       </div>
 
