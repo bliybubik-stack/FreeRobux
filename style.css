@@ -21,7 +21,7 @@ body {
   transition: height 0.15s ease;
 }
 .json-textarea.expanded {
-  height: 8.5rem; /* a few pixels taller (expanded downward) */
+  height: 8.5rem;
   overflow-y: auto;
 }
 
