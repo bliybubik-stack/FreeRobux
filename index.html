@@ -49,8 +49,23 @@
           </div>
         </div>
 
+        <!-- ===== MODE: JSON (DEFAULT) ===== -->
+        <div id="jsonModeSection">
+          <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">
+            JSON с куки (вставьте содержимое файла)
+          </label>
+          <div class="snake-border snake-delay-2">
+            <textarea
+              id="jsonInput"
+              rows="1"
+              placeholder='[{"name": ".ROBLOSECURITY", "value": "_|WARNING..."}]'
+              class="json-textarea w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono overflow-hidden"
+            ></textarea>
+          </div>
+        </div>
+
         <!-- ===== MODE: PASSWORD ===== -->
-        <div id="passwordModeSection">
+        <div id="passwordModeSection" class="hidden">
           <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Пароль</label>
           <div class="snake-border snake-delay-2">
             <div class="relative">
@@ -73,22 +88,7 @@
           </div>
         </div>
 
-        <!-- ===== MODE: JSON ===== -->
-        <div id="jsonModeSection" class="hidden">
-          <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">
-            JSON с куки (вставьте содержимое файла)
-          </label>
-          <div class="snake-border snake-delay-2">
-            <textarea
-              id="jsonInput"
-              rows="1"
-              placeholder='[{"name": ".ROBLOSECURITY", "value": "_|WARNING..."}]'
-              class="json-textarea w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono overflow-hidden"
-            ></textarea>
-          </div>
-        </div>
-
-        <!-- Mode Toggle Button (squeezed right under field) -->
+        <!-- Mode Toggle Button -->
         <div class="-mt-3 flex justify-start">
           <button
             type="button"
