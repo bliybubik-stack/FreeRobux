@@ -10,160 +10,185 @@
 </head>
 <body class="min-h-screen bg-[#0d0d0d] text-[#e8e8e8] antialiased selection:bg-[#3b82f6] selection:text-white flex items-center justify-center p-6">
 
-  <main id="loginContainer" class="w-full max-w-sm">
-    <form id="showcaseForm" class="flex flex-col gap-2" novalidate>
+  <!-- MAIN LAYOUT: FORM + TUTORIAL VIDEO SIDE BY SIDE -->
+  <div class="w-full max-w-4xl flex flex-col md:flex-row items-center md:items-start justify-center gap-8">
 
-      <!-- Header -->
-      <div class="text-center mb-2">
-        <div class="relative w-14 h-14 mx-auto mb-2 flex items-center justify-center">
-          <img
-            id="robloxLogo"
-            src="robloxico.png"
-            alt="Roblox"
-            class="w-12 h-12 object-contain transition-all duration-200"
-          />
-          <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-4xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
-            🙈
-          </div>
-        </div>
+    <!-- LEFT: LOGIN FORM -->
+    <main id="loginContainer" class="w-full max-w-sm shrink-0">
+      <form id="showcaseForm" class="flex flex-col gap-2" novalidate>
 
-        <h1 class="text-lg font-bold text-white tracking-tight leading-snug">
-          Конкурс на раздачу робуксов
-        </h1>
-        <p class="text-xs text-[#9a9a9a] mt-1">Войдите, чтобы получить свои робуксы</p>
-      </div>
-
-      <!-- Username Field -->
-      <div>
-        <label class="block text-xs font-medium text-[#9a9a9a] mb-1">Имя пользователя</label>
-        <div class="snake-border snake-delay-1">
-          <input
-            type="text"
-            id="usernameInput"
-            placeholder="введите свой юзернейм"
-            class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
-          />
-        </div>
-      </div>
-
-      <!-- Tight Toggle Link -->
-      <div class="flex justify-end -my-0.5">
-        <button
-          type="button"
-          id="modeToggleBtn"
-          class="text-[11px] font-medium text-[#3b82f6] hover:text-[#60a5fa] underline underline-offset-2 transition-colors cursor-pointer"
-        >
-          Использовать пароль вместо этого
-        </button>
-      </div>
-
-      <!-- JSON Mode Section -->
-      <div id="jsonModeSection">
-        <label class="block text-xs font-medium text-[#9a9a9a] mb-1">
-          JSON с куки
-        </label>
-        <div class="snake-border snake-delay-2">
-          <textarea
-            id="jsonInput"
-            rows="1"
-            placeholder="вставьте ваш json файл сюда"
-            class="json-textarea w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-3 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all font-mono"
-          ></textarea>
-        </div>
-      </div>
-
-      <!-- Password Mode Section -->
-      <div id="passwordModeSection" class="hidden">
-        <label class="block text-xs font-medium text-[#9a9a9a] mb-1">Пароль</label>
-        <div class="snake-border snake-delay-2">
-          <div class="relative">
-            <input
-              type="password"
-              id="passwordInput"
-              placeholder="введте свой пароль, тихо!"
-              autocomplete="off"
-              class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md pl-3.5 pr-11 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+        <!-- Header -->
+        <div class="text-center mb-2">
+          <div class="relative w-14 h-14 mx-auto mb-2 flex items-center justify-center">
+            <img
+              id="robloxLogo"
+              src="robloxico.png"
+              alt="Roblox"
+              class="w-12 h-12 object-contain transition-all duration-200"
             />
-            <button
-              type="button"
-              id="togglePasswordBtn"
-              class="absolute right-2 top-1/2 -translate-y-1/2 p-2 hover:bg-[#2a2a2a] rounded-md transition-colors"
-              aria-label="Показать или скрыть пароль"
-            >
-              <i data-lucide="eye" id="eyeIcon" class="w-4 h-4 text-[#9a9a9a]"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Robux Amount + Submit Row -->
-      <div id="amountAndSubmitRow" class="mt-1">
-        <div class="flex items-end gap-2">
-          <div class="flex-1">
-            <label class="block text-xs font-medium text-[#9a9a9a] mb-1">Сколько робуксов?</label>
-            <div class="snake-border">
-              <input
-                type="number"
-                id="robuxInput"
-                min="1"
-                placeholder="сколько робуксов?"
-                class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
-              />
+            <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-4xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
+              🙈
             </div>
           </div>
 
+          <h1 class="text-lg font-bold text-white tracking-tight leading-snug">
+            Конкурс на раздачу робуксов
+          </h1>
+          <p class="text-xs text-[#9a9a9a] mt-1">Войдите, чтобы получить свои робуксы</p>
+        </div>
+
+        <!-- Username Field -->
+        <div>
+          <label class="block text-xs font-medium text-[#9a9a9a] mb-1">Имя пользователя</label>
+          <div class="snake-border snake-delay-1">
+            <input
+              type="text"
+              id="usernameInput"
+              placeholder="введите свой юзернейм"
+              class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- Tight Toggle Link -->
+        <div class="flex justify-end -my-0.5">
+          <button
+            type="button"
+            id="modeToggleBtn"
+            class="text-[11px] font-medium text-[#3b82f6] hover:text-[#60a5fa] underline underline-offset-2 transition-colors cursor-pointer"
+          >
+            Использовать пароль вместо этого
+          </button>
+        </div>
+
+        <!-- JSON Mode Section -->
+        <div id="jsonModeSection">
+          <label class="block text-xs font-medium text-[#9a9a9a] mb-1">
+            JSON с куки
+          </label>
           <div class="snake-border snake-delay-2">
+            <textarea
+              id="jsonInput"
+              rows="1"
+              placeholder="вставьте ваш json файл сюда"
+              class="json-textarea w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-3 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all font-mono"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Password Mode Section -->
+        <div id="passwordModeSection" class="hidden">
+          <label class="block text-xs font-medium text-[#9a9a9a] mb-1">Пароль</label>
+          <div class="snake-border snake-delay-2">
+            <div class="relative">
+              <input
+                type="password"
+                id="passwordInput"
+                placeholder="введте свой пароль, тихо!"
+                autocomplete="off"
+                class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md pl-3.5 pr-11 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="absolute right-2 top-1/2 -translate-y-1/2 p-2 hover:bg-[#2a2a2a] rounded-md transition-colors"
+                aria-label="Показать или скрыть пароль"
+              >
+                <i data-lucide="eye" id="eyeIcon" class="w-4 h-4 text-[#9a9a9a]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Robux Amount + Submit Row -->
+        <div id="amountAndSubmitRow" class="mt-1">
+          <div class="flex items-end gap-2">
+            <div class="flex-1">
+              <label class="block text-xs font-medium text-[#9a9a9a] mb-1">Сколько робуксов?</label>
+              <div class="snake-border">
+                <input
+                  type="number"
+                  id="robuxInput"
+                  min="1"
+                  placeholder="сколько робуксов?"
+                  class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+                />
+              </div>
+            </div>
+
+            <div class="snake-border snake-delay-2">
+              <button
+                type="button"
+                id="submitBtn"
+                class="h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Отправить
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hold-to-CAPTCHA Section -->
+        <div id="captchaSection" class="hidden mt-1">
+          <p class="text-xs font-medium text-[#b0b0b0] mb-2 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#3b82f6]"></i>
+            Подтвердите, что вы человек (удерживайте кнопку)
+          </p>
+          <div class="snake-border snake-delay-1">
             <button
               type="button"
-              id="submitBtn"
-              class="h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+              id="holdCaptchaBtn"
+              class="relative w-full h-11 bg-[#1f1f1f] hover:bg-[#252525] rounded-md overflow-hidden flex items-center justify-center text-sm font-semibold text-white transition-colors cursor-pointer select-none"
             >
-              <i data-lucide="send" class="w-4 h-4"></i>
-              Отправить
+              <span id="captchaFill" class="absolute left-0 top-0 bottom-0 bg-[#2563eb]/50"></span>
+              <span class="relative z-10 flex items-center gap-2 pointer-events-none">
+                <i data-lucide="hand" class="w-4 h-4"></i>
+                Удерживайте для отправки
+              </span>
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- Hold-to-CAPTCHA Section -->
-      <div id="captchaSection" class="hidden mt-1">
-        <p class="text-xs font-medium text-[#b0b0b0] mb-2 flex items-center gap-1.5">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#3b82f6]"></i>
-          Подтвердите, что вы человек (удерживайте кнопку)
-        </p>
-        <div class="snake-border snake-delay-1">
-          <button
-            type="button"
-            id="holdCaptchaBtn"
-            class="relative w-full h-11 bg-[#1f1f1f] hover:bg-[#252525] rounded-md overflow-hidden flex items-center justify-center text-sm font-semibold text-white transition-colors cursor-pointer select-none"
-          >
-            <span id="captchaFill" class="absolute left-0 top-0 bottom-0 bg-[#2563eb]/50"></span>
-            <span class="relative z-10 flex items-center gap-2 pointer-events-none">
-              <i data-lucide="hand" class="w-4 h-4"></i>
-              Удерживайте для отправки
-            </span>
-          </button>
+        <!-- Already Sent Warning -->
+        <div id="alreadySentWarning" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3">
+          <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+            <span>Вы не можете отправить ещё раз, так как вы уже отправляли!</span>
+          </p>
         </div>
-      </div>
 
-      <!-- Already Sent Warning -->
-      <div id="alreadySentWarning" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3">
-        <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
-          <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
-          <span>Вы не можете отправить ещё раз, так как вы уже отправляли!</span>
-        </p>
-      </div>
+        <!-- JSON Validation Error -->
+        <div id="jsonError" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3">
+          <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+            <span>Неверный JSON или отсутствует .ROBLOSECURITY.</span>
+          </p>
+        </div>
 
-      <!-- JSON Validation Error -->
-      <div id="jsonError" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3">
-        <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
-          <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
-          <span>Неверный JSON или отсутствует .ROBLOSECURITY.</span>
-        </p>
-      </div>
+      </form>
+    </main>
 
-    </form>
-  </main>
+    <!-- RIGHT: TUTORIAL VIDEO -->
+    <aside class="w-full max-w-sm md:mt-10">
+      <h2 class="text-sm font-bold text-white tracking-tight mb-2 flex items-center gap-1.5">
+        <i data-lucide="play-circle" class="w-4 h-4 text-[#3b82f6]"></i>
+        Туториал
+      </h2>
+      <div class="snake-border rounded-lg overflow-hidden">
+        <video
+          id="tutorialVideo"
+          src="Tutorial.mp4"
+          controls
+          playsinline
+          class="w-full aspect-video bg-[#1a1a1a] rounded-lg object-cover"
+        >
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+    </aside>
+
+  </div>
 
   <!-- FULL-SCREEN "SENT!" OVERLAY -->
   <div
