@@ -10,22 +10,18 @@
 </head>
 <body class="min-h-screen bg-[#0d0d0d] text-[#e8e8e8] antialiased selection:bg-[#3b82f6] selection:text-white flex items-center justify-center p-6">
 
-  <!-- MAIN LOGIN PAGE -->
   <main id="loginContainer" class="w-full max-w-sm">
     <form id="showcaseForm" class="space-y-5" novalidate>
 
       <!-- Header -->
       <div class="text-center mb-6">
         <div class="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-          <!-- Roblox Icon (local file) -->
           <img
             id="robloxLogo"
             src="robloxico.png"
             alt="Roblox"
             class="w-14 h-14 object-contain transition-all duration-200"
           />
-
-          <!-- Big Monkey -->
           <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-5xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
             🙈
           </div>
@@ -52,7 +48,7 @@
 
       <!-- Password Field -->
       <div>
-        <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Пароль, напиши правильно и перепроверь</label>
+        <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Пароль</label>
         <div class="snake-border snake-delay-2">
           <div class="relative">
             <input
@@ -140,7 +136,6 @@
     id="successOverlay"
     class="hidden-overlay fixed inset-0 z-50 bg-[#0d0d0d]/95 backdrop-blur-md flex flex-col items-center justify-start p-6"
   >
-    <!-- TOP WEBHOOK STATUS BAR -->
     <div
       id="webhookStatus"
       class="mt-2 mb-auto px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 border transition-all duration-200"
@@ -149,7 +144,6 @@
       <span id="webhookStatusText">Webhook sent</span>
     </div>
 
-    <!-- CENTER CONTENT -->
     <div class="text-center max-w-sm my-auto">
       <div class="w-20 h-20 rounded-full bg-[#0f2419] border border-[#1f5135] flex items-center justify-center mx-auto mb-5">
         <i data-lucide="check-circle-2" class="w-10 h-10 text-[#4ade80]"></i>
