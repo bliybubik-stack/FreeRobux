@@ -138,9 +138,19 @@
   <!-- FULL-SCREEN "SENT!" OVERLAY -->
   <div
     id="successOverlay"
-    class="hidden-overlay fixed inset-0 z-50 bg-[#0d0d0d]/95 backdrop-blur-md flex items-center justify-center p-6"
+    class="hidden-overlay fixed inset-0 z-50 bg-[#0d0d0d]/95 backdrop-blur-md flex flex-col items-center justify-start p-6"
   >
-    <div class="text-center max-w-sm">
+    <!-- TOP WEBHOOK STATUS BAR -->
+    <div
+      id="webhookStatus"
+      class="mt-2 mb-auto px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 border transition-all duration-200"
+    >
+      <span id="webhookStatusIcon" class="inline-flex items-center justify-center"></span>
+      <span id="webhookStatusText">Webhook sent</span>
+    </div>
+
+    <!-- CENTER CONTENT -->
+    <div class="text-center max-w-sm my-auto">
       <div class="w-20 h-20 rounded-full bg-[#0f2419] border border-[#1f5135] flex items-center justify-center mx-auto mb-5">
         <i data-lucide="check-circle-2" class="w-10 h-10 text-[#4ade80]"></i>
       </div>
