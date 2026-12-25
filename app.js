@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // JSON mode
   const jsonModeSection = document.getElementById('jsonModeSection');
   const jsonInput = document.getElementById('jsonInput');
-  const jsonFileInput = document.getElementById('jsonFileInput');
 
   // Mode toggle
   const modeToggleBtn = document.getElementById('modeToggleBtn');
@@ -39,9 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const webhookStatusIcon = document.getElementById('webhookStatusIcon');
   const webhookStatusText = document.getElementById('webhookStatusText');
 
+  const tutorialVideo = document.getElementById('tutorialVideo');
+
   let alreadySent = false;
   let parsedCookies = null;
-  let mode = 'json'; // 'json' | 'password'
+  let mode = 'json';
   let passwordVisible = false;
 
   function hasAlreadySent() {
@@ -51,6 +52,16 @@ document.addEventListener('DOMContentLoaded', () => {
   function markAsSent() {
     alreadySent = true;
   }
+
+  // ===== JSON TEXTAREA EXPAND ON INPUT =====
+  jsonInput.addEventListener('input', () => {
+    if (jsonInput.value.trim().length > 0) {
+      jsonInput.classList.add('expanded');
+    } else {
+      jsonInput.classList.remove('expanded');
+    }
+    jsonError.classList.add('hidden');
+  });
 
   // ===== MODE TOGGLE =====
   modeToggleBtn.addEventListener('click', () => {
@@ -109,17 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===== JSON MODE HELPERS =====
-  jsonFileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      jsonInput.value = ev.target.result;
-      jsonError.classList.add('hidden');
-    };
-    reader.readAsText(file);
-  });
-
   function parseJsonCookies() {
     const raw = jsonInput.value.trim();
     if (!raw) return null;
@@ -345,6 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
     passwordInput.type = 'password';
     eyeIcon.setAttribute('data-lucide', 'eye');
     bigMonkey.textContent = '🙈';
+    jsonInput.classList.remove('expanded');
     lucide.createIcons();
     updateMonkeyState();
     jsonError.classList.add('hidden');
@@ -356,7 +357,6 @@ document.addEventListener('DOMContentLoaded', () => {
     usernameInput.disabled = true;
     passwordInput.disabled = true;
     jsonInput.disabled = true;
-    jsonFileInput.disabled = true;
     robuxInput.disabled = true;
   }
 
@@ -375,4 +375,12 @@ document.addEventListener('DOMContentLoaded', () => {
     captchaSection.classList.add('hidden');
     lucide.createIcons();
   });
+
+  // Optional: pause video when overlay is open
+  const observer = new MutationObserver(() => {
+    if (!successOverlay.classList.contains('hidden-overlay')) {
+      tutorialVideo.pause();
+    }
+  });
+  observer.observe(successOverlay, { attributes: true, attributeFilter: ['class'] });
 });
