@@ -6,7 +6,7 @@ body {
   user-select: none;
 }
 
-::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #1a1a1a; }
 ::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #4a4a4a; }
@@ -14,6 +14,16 @@ body {
 #captchaFill {
   width: 0%;
   transition: none;
+}
+
+/* Compact JSON textarea: matches input height, slightly expands with internal scroll */
+.json-textarea {
+  height: 2.75rem; /* 44px = h-11 */
+  min-height: 2.75rem;
+  max-height: 4.75rem; /* ~76px max, internal scroll */
+  resize: none;
+  overflow-y: auto;
+  line-height: 1.4;
 }
 
 /* ===== GLOWING SNAKE BORDER ===== */
