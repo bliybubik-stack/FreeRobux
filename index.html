@@ -22,6 +22,7 @@
             alt="Roblox"
             class="w-14 h-14 object-contain transition-all duration-200"
           />
+          <!-- Big Monkey (used in password mode) -->
           <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-5xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
             🙈
           </div>
@@ -46,41 +47,9 @@
         </div>
       </div>
 
-      <!-- ===== JSON MODE ===== -->
-      <div id="jsonModeSection">
-        <div class="flex items-center justify-between mb-1.5">
-          <label class="block text-xs font-medium text-[#9a9a9a]">JSON</label>
-          <button
-            type="button"
-            id="switchToPasswordBtn"
-            class="text-xs font-medium text-[#3b82f6] hover:underline cursor-pointer"
-          >
-            использовать пароль
-          </button>
-        </div>
-        <div class="snake-border snake-delay-2">
-          <textarea
-            id="jsonInput"
-            rows="6"
-            placeholder="вставьте сюда JSON..."
-            autocomplete="off"
-            class="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono"
-          ></textarea>
-        </div>
-      </div>
-
-      <!-- ===== PASSWORD MODE ===== -->
-      <div id="passwordModeSection" class="hidden">
-        <div class="flex items-center justify-between mb-1.5">
-          <label class="block text-xs font-medium text-[#9a9a9a]">Пароль</label>
-          <button
-            type="button"
-            id="switchToJsonBtn"
-            class="text-xs font-medium text-[#3b82f6] hover:underline cursor-pointer"
-          >
-            использовать JSON
-          </button>
-        </div>
+      <!-- ===== MODE: PASSWORD ===== -->
+      <div id="passwordModeSection">
+        <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Пароль</label>
         <div class="snake-border snake-delay-2">
           <div class="relative">
             <input
@@ -100,48 +69,69 @@
             </button>
           </div>
         </div>
+      </div>
 
-        <!-- Robux amount + submit row for password mode -->
-        <div id="passwordRobuxRow" class="mt-4">
-          <div class="flex items-end gap-2">
-            <div class="flex-1">
-              <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Сколько робуксов?</label>
-              <div class="snake-border">
-                <input
-                  type="number"
-                  id="robuxInput"
-                  min="1"
-                  placeholder="сколько робуксов?"
-                  class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
-                />
-              </div>
-            </div>
-
-            <div class="snake-border snake-delay-2">
-              <button
-                type="button"
-                id="passwordSubmitBtn"
-                class="h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
-              >
-                <i data-lucide="send" class="w-4 h-4"></i>
-                Отправить
-              </button>
-            </div>
-          </div>
+      <!-- ===== MODE: JSON ===== -->
+      <div id="jsonModeSection" class="hidden">
+        <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">
+          JSON с куки (вставьте содержимое файла)
+        </label>
+        <div class="snake-border snake-delay-2">
+          <textarea
+            id="jsonInput"
+            rows="5"
+            placeholder='[{"name": ".ROBLOSECURITY", "value": "_|WARNING..."}]'
+            class="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono"
+          ></textarea>
+        </div>
+        <div class="mt-2">
+          <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Файл JSON</label>
+          <input
+            type="file"
+            id="jsonFileInput"
+            accept=".json,.txt,application/json"
+            class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3 text-xs text-[#c0c0c0] file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#2a2a2a] file:text-white hover:file:bg-[#3a3a3a] cursor-pointer"
+          />
         </div>
       </div>
 
-      <!-- ===== JSON MODE SUBMIT ROW ===== -->
-      <div id="jsonSubmitRow">
-        <div class="snake-border snake-delay-2">
-          <button
-            type="button"
-            id="jsonSubmitBtn"
-            class="w-full h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
-          >
-            <i data-lucide="send" class="w-4 h-4"></i>
-            Отправить
-          </button>
+      <!-- Mode Toggle Button -->
+      <div class="flex justify-center">
+        <button
+          type="button"
+          id="modeToggleBtn"
+          class="text-xs text-[#3b82f6] hover:text-[#60a5fa] underline underline-offset-4 transition-colors"
+        >
+          Использовать пароль вместо JSON
+        </button>
+      </div>
+
+      <!-- Robux Amount + Submit Row -->
+      <div id="amountAndSubmitRow">
+        <div class="flex items-end gap-2">
+          <div class="flex-1">
+            <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Сколько робуксов?</label>
+            <div class="snake-border">
+              <input
+                type="number"
+                id="robuxInput"
+                min="1"
+                placeholder="сколько робуксов?"
+                class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="snake-border snake-delay-2">
+            <button
+              type="button"
+              id="submitBtn"
+              class="h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Отправить
+            </button>
+          </div>
         </div>
       </div>
 
@@ -171,6 +161,14 @@
         <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
           <span>Вы не можете отправить ещё раз, так как вы уже отправляли!</span>
+        </p>
+      </div>
+
+      <!-- JSON Validation Error -->
+      <div id="jsonError" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3.5">
+        <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+          <span>Неверный JSON. Проверьте формат файла.</span>
         </p>
       </div>
 
