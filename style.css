@@ -16,6 +16,15 @@ body {
   transition: none;
 }
 
+/* ===== JSON TEXTAREA: STARTS SAME SIZE AS INPUT, EXPANDS WHEN TYPING ===== */
+.json-textarea {
+  transition: height 0.15s ease;
+}
+.json-textarea.expanded {
+  height: 8.5rem; /* a few pixels taller (expanded downward) */
+  overflow-y: auto;
+}
+
 /* ===== GLOWING SNAKE BORDER ===== */
 .snake-border {
   position: relative;
