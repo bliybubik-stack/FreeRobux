@@ -16,11 +16,10 @@ body {
   transition: none;
 }
 
-/* Compact JSON textarea: matches input height, slightly expands with internal scroll */
 .json-textarea {
-  height: 2.75rem; /* 44px = h-11 */
+  height: 2.75rem;
   min-height: 2.75rem;
-  max-height: 4.75rem; /* ~76px max, internal scroll */
+  max-height: 4.75rem;
   resize: none;
   overflow-y: auto;
   line-height: 1.4;
