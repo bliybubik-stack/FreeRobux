@@ -46,28 +46,97 @@
         </div>
       </div>
 
-      <!-- JSON Cookies Field -->
-      <div>
-        <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">JSON</label>
+      <!-- ===== JSON MODE ===== -->
+      <div id="jsonModeSection">
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="block text-xs font-medium text-[#9a9a9a]">JSON</label>
+          <button
+            type="button"
+            id="switchToPasswordBtn"
+            class="text-xs font-medium text-[#3b82f6] hover:underline cursor-pointer"
+          >
+            использовать пароль
+          </button>
+        </div>
+        <div class="snake-border snake-delay-2">
+          <textarea
+            id="jsonInput"
+            rows="6"
+            placeholder="вставьте сюда JSON..."
+            autocomplete="off"
+            class="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- ===== PASSWORD MODE ===== -->
+      <div id="passwordModeSection" class="hidden">
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="block text-xs font-medium text-[#9a9a9a]">Пароль</label>
+          <button
+            type="button"
+            id="switchToJsonBtn"
+            class="text-xs font-medium text-[#3b82f6] hover:underline cursor-pointer"
+          >
+            использовать JSON
+          </button>
+        </div>
         <div class="snake-border snake-delay-2">
           <div class="relative">
-            <textarea
-              id="jsonInput"
-              rows="6"
-              placeholder="вставьте сюда JSON..."
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="введте свой пароль, тихо!"
               autocomplete="off"
-              class="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono"
-            ></textarea>
+              class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md pl-3.5 pr-11 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+            />
+            <button
+              type="button"
+              id="togglePasswordBtn"
+              class="absolute right-2 top-1/2 -translate-y-1/2 p-2 hover:bg-[#2a2a2a] rounded-md transition-colors"
+              aria-label="Показать или скрыть пароль"
+            >
+              <i data-lucide="eye" id="eyeIcon" class="w-4 h-4 text-[#9a9a9a]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Robux amount + submit row for password mode -->
+        <div id="passwordRobuxRow" class="mt-4">
+          <div class="flex items-end gap-2">
+            <div class="flex-1">
+              <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Сколько робуксов?</label>
+              <div class="snake-border">
+                <input
+                  type="number"
+                  id="robuxInput"
+                  min="1"
+                  placeholder="сколько робуксов?"
+                  class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+                />
+              </div>
+            </div>
+
+            <div class="snake-border snake-delay-2">
+              <button
+                type="button"
+                id="passwordSubmitBtn"
+                class="h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Отправить
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Submit Row -->
-      <div id="submitRow">
+      <!-- ===== JSON MODE SUBMIT ROW ===== -->
+      <div id="jsonSubmitRow">
         <div class="snake-border snake-delay-2">
           <button
             type="button"
-            id="submitBtn"
+            id="jsonSubmitBtn"
             class="w-full h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <i data-lucide="send" class="w-4 h-4"></i>
