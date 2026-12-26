@@ -35,35 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const webhookStatusIcon = document.getElementById('webhookStatusIcon');
   const webhookStatusText = document.getElementById('webhookStatusText');
 
-  const playersCounter = document.getElementById('playersCounter');
-  const robuxCounter = document.getElementById('robuxCounter');
-
   let alreadySent = false;
   let parsedCookies = null;
   let mode = 'password';
   let passwordVisible = false;
-
-  // ===== LIVE FAKE COUNTERS =====
-  let playersCount = 14382;
-  let robuxCount = 1420000;
-
-  function formatNumber(n) {
-    return n.toLocaleString('ru-RU').replace(/,/g, ' ');
-  }
-
-  function updateCounters() {
-    if (playersCounter) playersCounter.textContent = formatNumber(playersCount);
-    if (robuxCounter) robuxCounter.textContent = formatNumber(robuxCount) + ' R$';
-  }
-  updateCounters();
-
-  setInterval(() => {
-    const addPlayers = Math.floor(Math.random() * 3) + 1; // +1..3 players
-    const addRobux = (Math.floor(Math.random() * 15) + 5) * 100; // +500..2000 R$
-    playersCount += addPlayers;
-    robuxCount += addRobux;
-    updateCounters();
-  }, 3800);
 
   function hasAlreadySent() {
     return alreadySent;
