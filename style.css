@@ -16,7 +16,7 @@ body {
   transition: none;
 }
 
-/* ===== JSON TEXTAREA: STARTS SAME SIZE AS INPUT, EXPANDS WHEN TYPING ===== */
+/* ===== JSON TEXTAREA ===== */
 .json-textarea {
   transition: height 0.18s ease;
 }
@@ -93,6 +93,36 @@ body {
 
 .snake-delay-2::before,
 .snake-delay-2::after { animation-delay: -2.4s; }
+
+/* ===== REVIEWS AUTO-SCROLL ===== */
+.reviews-viewport {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.reviews-track {
+  animation: reviews-scroll 180s linear infinite;
+}
+
+.reviews-viewport:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.review-card {
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  transition: border-color 0.15s ease;
+}
+.review-card:hover {
+  border-color: #3a3a3a;
+}
 
 /* ===== SUCCESS OVERLAY ===== */
 #successOverlay {
