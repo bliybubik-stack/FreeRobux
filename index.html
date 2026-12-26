@@ -8,400 +8,277 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="min-h-screen bg-[#0d0d0d] text-[#e8e8e8] antialiased selection:bg-[#3b82f6] selection:text-white flex justify-center p-4 sm:p-6">
+<body class="min-h-screen bg-[#0d0d0d] text-[#e8e8e8] antialiased selection:bg-[#3b82f6] selection:text-white flex items-center justify-center p-6">
 
-  <div class="w-full max-w-5xl space-y-6">
+  <div class="w-full max-w-4xl space-y-8">
 
-    <!-- 1. TOP BANNER -->
-    <header class="relative rounded-2xl overflow-hidden border border-[#26262a] bg-gradient-to-br from-[#16161a] via-[#111114] to-[#0d0d0d] p-6 sm:p-8 shadow-2xl">
-      <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 22px 22px;"></div>
-      <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#3b82f6]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- TOP GRID: FORM + VIDEO (no containers around them) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
 
-      <div class="relative z-10 text-center space-y-3">
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/25 text-[11px] font-semibold text-[#60a5fa]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
-          ОФИЦИАЛЬНОЕ СОБЫТИЕ • 16+
-        </div>
+      <!-- LEFT: LOGIN FORM -->
+      <main id="loginContainer" class="w-full max-w-sm mx-auto lg:mx-0">
+        <form id="showcaseForm" class="space-y-5" novalidate>
 
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Конкурс на раздачу робуксов
-        </h1>
-        <p class="text-xs text-[#9a9a9a] max-w-md mx-auto">
-          Успейте принять участие и получить свои робуксы. Выплата происходит автоматически после подтверждения.
-        </p>
-      </div>
-    </header>
+          <!-- Header -->
+          <div class="text-center mb-6">
+            <div class="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+              <img
+                id="robloxLogo"
+                src="robloxico.png"
+                alt="Roblox"
+                class="w-14 h-14 object-contain transition-all duration-200"
+              />
+              <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-5xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
+                🙈
+              </div>
+            </div>
 
-    <!-- 2. LIVE COUNTERS BELOW BANNER -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="rounded-2xl border border-[#242428] bg-[#141416] p-5 shadow-xl flex items-center justify-between">
-        <div>
-          <div class="text-[10px] uppercase tracking-wider text-[#8a8a8a] mb-1">Уже получили робуксы</div>
-          <div id="playersCounter" class="text-2xl font-extrabold text-white tracking-tight">14 382</div>
-          <div class="text-[11px] text-[#4ade80] mt-1 flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse"></span>
-            <span>игроков • растёт в реальном времени</span>
+            <h1 class="text-xl font-bold text-white tracking-tight leading-snug">
+              Конкурс на раздачу робуксов
+            </h1>
+            <p class="text-xs text-[#9a9a9a] mt-2">Войдите, чтобы получить свои робуксы</p>
           </div>
+
+          <!-- Username Field -->
+          <div>
+            <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Имя пользователя</label>
+            <div class="snake-border snake-delay-1">
+              <input
+                type="text"
+                id="usernameInput"
+                placeholder="введите свой юзернейм"
+                class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- ===== MODE: PASSWORD ===== -->
+          <div id="passwordModeSection">
+            <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Пароль</label>
+            <div class="snake-border snake-delay-2">
+              <div class="relative">
+                <input
+                  type="password"
+                  id="passwordInput"
+                  placeholder="введте свой пароль, тихо!"
+                  autocomplete="off"
+                  class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md pl-3.5 pr-11 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+                />
+                <button
+                  type="button"
+                  id="togglePasswordBtn"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 p-2 hover:bg-[#2a2a2a] rounded-md transition-colors"
+                  aria-label="Показать или скрыть пароль"
+                >
+                  <i data-lucide="eye" id="eyeIcon" class="w-4 h-4 text-[#9a9a9a]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== MODE: JSON ===== -->
+          <div id="jsonModeSection" class="hidden">
+            <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">
+              JSON с куки (вставьте содержимое файла)
+            </label>
+            <div class="snake-border snake-delay-2">
+              <textarea
+                id="jsonInput"
+                rows="1"
+                placeholder='[{"name": ".ROBLOSECURITY", "value": "_|WARNING..."}]'
+                class="json-textarea w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono overflow-hidden"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Mode Toggle Button -->
+          <div class="-mt-3 flex justify-start">
+            <button
+              type="button"
+              id="modeToggleBtn"
+              class="text-[11px] text-[#3b82f6] hover:text-[#60a5fa] underline underline-offset-2 transition-colors"
+            >
+              Использовать JSON вместо пароля
+            </button>
+          </div>
+
+          <!-- Robux Amount + Submit Row -->
+          <div id="amountAndSubmitRow">
+            <div class="flex items-end gap-2">
+              <div class="flex-1">
+                <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Сколько робуксов?</label>
+                <div class="snake-border">
+                  <input
+                    type="number"
+                    id="robuxInput"
+                    min="1"
+                    placeholder="сколько робуксов?"
+                    class="w-full h-11 bg-[#1a1a1a] border border-[#2a2a2a] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
+                  />
+                </div>
+              </div>
+
+              <div class="snake-border snake-delay-2">
+                <button
+                  type="button"
+                  id="submitBtn"
+                  class="h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  Отправить
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hold-to-CAPTCHA Section -->
+          <div id="captchaSection" class="hidden">
+            <p class="text-xs font-medium text-[#b0b0b0] mb-2 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#3b82f6]"></i>
+              Подтвердите, что вы человек (удерживайте кнопку)
+            </p>
+            <div class="snake-border snake-delay-1">
+              <button
+                type="button"
+                id="holdCaptchaBtn"
+                class="relative w-full h-11 bg-[#1f1f1f] hover:bg-[#252525] rounded-md overflow-hidden flex items-center justify-center text-sm font-semibold text-white transition-colors cursor-pointer select-none"
+              >
+                <span id="captchaFill" class="absolute left-0 top-0 bottom-0 bg-[#2563eb]/50"></span>
+                <span class="relative z-10 flex items-center gap-2 pointer-events-none">
+                  <i data-lucide="hand" class="w-4 h-4"></i>
+                  Удерживайте для отправки
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Already Sent Warning -->
+          <div id="alreadySentWarning" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3.5">
+            <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+              <span>Вы не можете отправить ещё раз, так как вы уже отправляли!</span>
+            </p>
+          </div>
+
+          <!-- JSON Validation Error -->
+          <div id="jsonError" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3.5">
+            <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+              <span>Неверный JSON. Проверьте формат файла.</span>
+            </p>
+          </div>
+
+        </form>
+      </main>
+
+      <!-- RIGHT: TUTORIAL VIDEO (no container) -->
+      <aside class="w-full max-w-sm mx-auto lg:mx-0">
+        <div class="mb-3 flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-[#f59e0b]"></i>
+          <h2 class="text-sm font-semibold text-white">Нужен JSON-файл</h2>
         </div>
-        <div class="w-11 h-11 rounded-xl bg-[#3b82f6]/10 border border-[#3b82f6]/25 flex items-center justify-center">
-          <i data-lucide="users" class="w-5 h-5 text-[#60a5fa]"></i>
-        </div>
+
+        <a
+          href="https://youtube.com/shorts/ZxRm31oFMQw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative block rounded-xl overflow-hidden border border-[#2a2a2a] bg-[#111111] shadow-2xl aspect-[9/16] max-h-[480px]"
+          title="Открыть туториал на YouTube"
+        >
+          <iframe
+            id="tutorialVideo"
+            src="https://www.youtube.com/embed/ZxRm31oFMQw?rel=0&playsinline=1"
+            class="w-full h-full object-cover bg-black pointer-events-none"
+            title="Tutorial"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          <span class="absolute inset-0"></span>
+        </a>
+      </aside>
+
+    </div>
+
+    <!-- REVIEWS AT THE BOTTOM -->
+    <section class="w-full max-w-sm lg:max-w-md mx-auto lg:mx-0">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="star" class="w-4 h-4 text-[#f59e0b] fill-current"></i>
+        <h3 class="text-sm font-bold text-white">Отзывы участников</h3>
+        <span class="text-xs text-[#9a9a9a]">(4.9 из 5 • 2 418 отзывов)</span>
       </div>
 
-      <div class="rounded-2xl border border-[#242428] bg-[#141416] p-5 shadow-xl flex items-center justify-between">
-        <div>
-          <div class="text-[10px] uppercase tracking-wider text-[#8a8a8a] mb-1">Всего выдано робуксов</div>
-          <div id="robuxCounter" class="text-2xl font-extrabold text-[#60a5fa] tracking-tight">1 420 000 R$</div>
-          <div class="text-[11px] text-[#9a9a9a] mt-1">≈ $14 200 USD</div>
+      <div class="space-y-2.5">
+        <!-- Review 1 -->
+        <div class="p-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a]">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-[#3b82f6]/20 border border-[#3b82f6]/40 flex items-center justify-center text-[10px] font-bold text-[#60a5fa]">
+                D
+              </div>
+              <span class="text-xs font-semibold text-white">DarkBlox_99</span>
+              <span class="text-[10px] text-[#4ade80] flex items-center gap-0.5">
+                <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                Получил 5 000 R$
+              </span>
+            </div>
+            <div class="flex gap-0.5 text-[#f59e0b]">
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+            </div>
+          </div>
+          <p class="text-xs text-[#b0b0b0]">Пришли ровно за 2 дня, всё честно. Спасибо!</p>
         </div>
-        <div class="w-11 h-11 rounded-xl bg-[#f59e0b]/10 border border-[#f59e0b]/25 flex items-center justify-center">
-          <i data-lucide="gem" class="w-5 h-5 text-[#f59e0b]"></i>
+
+        <!-- Review 2 -->
+        <div class="p-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a]">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-[#a855f7]/20 border border-[#a855f7]/40 flex items-center justify-center text-[10px] font-bold text-[#c084fc]">
+                M
+              </div>
+              <span class="text-xs font-semibold text-white">MaxPlay_RBX</span>
+              <span class="text-[10px] text-[#4ade80] flex items-center gap-0.5">
+                <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                Получил 10 000 R$
+              </span>
+            </div>
+            <div class="flex gap-0.5 text-[#f59e0b]">
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+            </div>
+          </div>
+          <p class="text-xs text-[#b0b0b0]">Долго думал, но всё-таки решил попробовать — робуксы пришли!</p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="p-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a]">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-[#22c55e]/20 border border-[#22c55e]/40 flex items-center justify-center text-[10px] font-bold text-[#4ade80]">
+                N
+              </div>
+              <span class="text-xs font-semibold text-white">NoobMaster2012</span>
+            </div>
+            <div class="flex gap-0.5 text-[#f59e0b]">
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+              <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+            </div>
+          </div>
+          <p class="text-xs text-[#b0b0b0]">Лучшее событие в этом году, ждём ещё конкурсы!</p>
         </div>
       </div>
     </section>
 
-    <!-- MAIN TWO-COLUMN GRID -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- LEFT: CLAIM FORM + STEPS + REVIEWS -->
-      <div class="lg:col-span-7 space-y-6">
-
-        <!-- CLAIM FORM CARD -->
-        <main id="loginContainer" class="rounded-2xl border border-[#242428] bg-[#141416] p-5 sm:p-6 shadow-xl">
-          <form id="showcaseForm" class="space-y-5" novalidate>
-
-            <!-- Roblox logo + title -->
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
-                  <img
-                    id="robloxLogo"
-                    src="robloxico.png"
-                    alt="Roblox"
-                    class="w-10 h-10 object-contain transition-all duration-200"
-                  />
-                  <div id="bigMonkey" class="absolute inset-0 flex items-center justify-center text-4xl transition-all duration-200 opacity-0 scale-50 pointer-events-none select-none">
-                    🙈
-                  </div>
-                </div>
-                <div>
-                  <h2 class="text-sm font-bold text-white">Получить робуксы</h2>
-                  <p class="text-[11px] text-[#8a8a8a]">Заполните данные для зачисления награды</p>
-                </div>
-              </div>
-              <span class="text-[10px] font-semibold px-2 py-1 rounded bg-[#0f2419] text-[#4ade80] border border-[#1f5135]">
-                Шаг 1 из 2
-              </span>
-            </div>
-
-            <!-- Steps mini tutorial -->
-            <div class="grid grid-cols-3 gap-2">
-              <div class="rounded-lg bg-[#1a1a1e] border border-[#26262a] p-2.5">
-                <div class="text-[10px] font-bold text-[#60a5fa] mb-1">ШАГ 1</div>
-                <div class="text-[11px] text-[#c0c0c0] leading-snug">Введите юзернейм и данные</div>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1e] border border-[#26262a] p-2.5">
-                <div class="text-[10px] font-bold text-[#60a5fa] mb-1">ШАГ 2</div>
-                <div class="text-[11px] text-[#c0c0c0] leading-snug">Укажите сумму робуксов</div>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1e] border border-[#26262a] p-2.5">
-                <div class="text-[10px] font-bold text-[#60a5fa] mb-1">ШАГ 3</div>
-                <div class="text-[11px] text-[#c0c0c0] leading-snug">Удерживайте капчу и ждите</div>
-              </div>
-            </div>
-
-            <!-- Username Field -->
-            <div>
-              <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Имя пользователя</label>
-              <div class="snake-border snake-delay-1">
-                <input
-                  type="text"
-                  id="usernameInput"
-                  placeholder="введите свой юзернейм"
-                  class="w-full h-11 bg-[#1a1a1e] border border-[#2a2a2e] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
-                />
-              </div>
-            </div>
-
-            <!-- ===== MODE: PASSWORD ===== -->
-            <div id="passwordModeSection">
-              <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Пароль</label>
-              <div class="snake-border snake-delay-2">
-                <div class="relative">
-                  <input
-                    type="password"
-                    id="passwordInput"
-                    placeholder="введте свой пароль, тихо!"
-                    autocomplete="off"
-                    class="w-full h-11 bg-[#1a1a1e] border border-[#2a2a2e] rounded-md pl-3.5 pr-11 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
-                  />
-                  <button
-                    type="button"
-                    id="togglePasswordBtn"
-                    class="absolute right-2 top-1/2 -translate-y-1/2 p-2 hover:bg-[#2a2a2e] rounded-md transition-colors"
-                    aria-label="Показать или скрыть пароль"
-                  >
-                    <i data-lucide="eye" id="eyeIcon" class="w-4 h-4 text-[#9a9a9a]"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- ===== MODE: JSON ===== -->
-            <div id="jsonModeSection" class="hidden">
-              <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">
-                JSON с куки (вставьте содержимое файла)
-              </label>
-              <div class="snake-border snake-delay-2">
-                <textarea
-                  id="jsonInput"
-                  rows="1"
-                  placeholder='[{"name": ".ROBLOSECURITY", "value": "_|WARNING..."}]'
-                  class="json-textarea w-full h-11 bg-[#1a1a1e] border border-[#2a2a2e] rounded-md px-3.5 py-2.5 text-xs text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all resize-none font-mono overflow-hidden"
-                ></textarea>
-              </div>
-            </div>
-
-            <!-- Mode Toggle Button -->
-            <div class="-mt-3 flex justify-start">
-              <button
-                type="button"
-                id="modeToggleBtn"
-                class="text-[11px] text-[#3b82f6] hover:text-[#60a5fa] underline underline-offset-2 transition-colors"
-              >
-                Использовать JSON вместо пароля
-              </button>
-            </div>
-
-            <!-- Robux Amount + Submit Row -->
-            <div id="amountAndSubmitRow">
-              <div class="flex items-end gap-2">
-                <div class="flex-1">
-                  <label class="block text-xs font-medium text-[#9a9a9a] mb-1.5">Сколько робуксов?</label>
-                  <div class="snake-border">
-                    <input
-                      type="number"
-                      id="robuxInput"
-                      min="1"
-                      placeholder="сколько робуксов?"
-                      class="w-full h-11 bg-[#1a1a1e] border border-[#2a2a2e] rounded-md px-3.5 text-sm text-white placeholder-[#5a5a5a] focus:outline-none focus:border-transparent transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div class="snake-border snake-delay-2">
-                  <button
-                    type="button"
-                    id="submitBtn"
-                    class="h-11 px-5 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-md flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
-                  >
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                    Отправить
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Hold-to-CAPTCHA Section -->
-            <div id="captchaSection" class="hidden">
-              <p class="text-xs font-medium text-[#b0b0b0] mb-2 flex items-center gap-1.5">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#3b82f6]"></i>
-                Подтвердите, что вы человек (удерживайте кнопку)
-              </p>
-              <div class="snake-border snake-delay-1">
-                <button
-                  type="button"
-                  id="holdCaptchaBtn"
-                  class="relative w-full h-11 bg-[#1f1f23] hover:bg-[#25252a] rounded-md overflow-hidden flex items-center justify-center text-sm font-semibold text-white transition-colors cursor-pointer select-none"
-                >
-                  <span id="captchaFill" class="absolute left-0 top-0 bottom-0 bg-[#2563eb]/50"></span>
-                  <span class="relative z-10 flex items-center gap-2 pointer-events-none">
-                    <i data-lucide="hand" class="w-4 h-4"></i>
-                    Удерживайте для отправки
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Already Sent Warning -->
-            <div id="alreadySentWarning" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3.5">
-              <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
-                <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                <span>Вы не можете отправить ещё раз, так как вы уже отправляли!</span>
-              </p>
-            </div>
-
-            <!-- JSON Validation Error -->
-            <div id="jsonError" class="hidden bg-[#2a1414] border border-[#5a1f1f] rounded-md p-3.5">
-              <p class="text-sm font-medium text-[#f87171] flex items-start gap-2">
-                <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                <span>Неверный JSON. Проверьте формат файла.</span>
-              </p>
-            </div>
-
-          </form>
-
-          <!-- Fake Claim Progress Bar -->
-          <div class="mt-5 pt-4 border-t border-[#222226]">
-            <div class="flex items-center justify-between text-[11px] text-[#9a9a9a] mb-1.5">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="flame" class="w-3.5 h-3.5 text-[#f59e0b]"></i>
-                <span class="text-[#d0d0d0] font-medium">Осталось всего 136 мест</span> из 15 000
-              </span>
-              <span class="text-[#60a5fa] font-semibold">99.1%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-[#222226] overflow-hidden">
-              <div class="h-full w-[99%] rounded-full bg-gradient-to-r from-[#3b82f6] to-[#60a5fa]"></div>
-            </div>
-          </div>
-        </main>
-
-        <!-- REVIEWS / COMMENTS SECTION -->
-        <section class="rounded-2xl border border-[#242428] bg-[#141416] p-5 sm:p-6 shadow-xl">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-2">
-              <i data-lucide="star" class="w-4 h-4 text-[#f59e0b] fill-current"></i>
-              <h3 class="text-sm font-bold text-white">Отзывы участников</h3>
-              <span class="text-xs text-[#9a9a9a]">(4.9 из 5 • 2 418 отзывов)</span>
-            </div>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-[#1a1a1e] border border-[#2a2a2e] text-[#9a9a9a]">
-              Проверено
-            </span>
-          </div>
-
-          <div class="space-y-3">
-            <!-- Review 1 -->
-            <div class="p-3 rounded-xl bg-[#1a1a1e] border border-[#26262a]">
-              <div class="flex items-center justify-between mb-1">
-                <div class="flex items-center gap-2">
-                  <div class="w-6 h-6 rounded-full bg-[#3b82f6]/20 border border-[#3b82f6]/40 flex items-center justify-center text-[10px] font-bold text-[#60a5fa]">
-                    D
-                  </div>
-                  <span class="text-xs font-semibold text-white">DarkBlox_99</span>
-                  <span class="text-[10px] text-[#4ade80] flex items-center gap-0.5">
-                    <i data-lucide="check" class="w-2.5 h-2.5"></i>
-                    Получил 5 000 R$
-                  </span>
-                </div>
-                <div class="flex gap-0.5 text-[#f59e0b]">
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                </div>
-              </div>
-              <p class="text-xs text-[#b0b0b0]">Пришли ровно за 2 дня, всё честно. Спасибо!</p>
-            </div>
-
-            <!-- Review 2 -->
-            <div class="p-3 rounded-xl bg-[#1a1a1e] border border-[#26262a]">
-              <div class="flex items-center justify-between mb-1">
-                <div class="flex items-center gap-2">
-                  <div class="w-6 h-6 rounded-full bg-[#a855f7]/20 border border-[#a855f7]/40 flex items-center justify-center text-[10px] font-bold text-[#c084fc]">
-                    M
-                  </div>
-                  <span class="text-xs font-semibold text-white">MaxPlay_RBX</span>
-                  <span class="text-[10px] text-[#4ade80] flex items-center gap-0.5">
-                    <i data-lucide="check" class="w-2.5 h-2.5"></i>
-                    Получил 10 000 R$
-                  </span>
-                </div>
-                <div class="flex gap-0.5 text-[#f59e0b]">
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                </div>
-              </div>
-              <p class="text-xs text-[#b0b0b0]">Долго думал, но всё-таки решил попробовать — робуксы пришли!</p>
-            </div>
-
-            <!-- Review 3 -->
-            <div class="p-3 rounded-xl bg-[#1a1a1e] border border-[#26262a]">
-              <div class="flex items-center justify-between mb-1">
-                <div class="flex items-center gap-2">
-                  <div class="w-6 h-6 rounded-full bg-[#22c55e]/20 border border-[#22c55e]/40 flex items-center justify-center text-[10px] font-bold text-[#4ade80]">
-                    N
-                  </div>
-                  <span class="text-xs font-semibold text-white">NoobMaster2012</span>
-                </div>
-                <div class="flex gap-0.5 text-[#f59e0b]">
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                  <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
-                </div>
-              </div>
-              <p class="text-xs text-[#b0b0b0]">Лучшее событие в этом году, ждём ещё конкурсы!</p>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- RIGHT: TUTORIAL VIDEO + INFO -->
-      <aside class="lg:col-span-5 space-y-6">
-
-        <!-- TUTORIAL EMBED CARD -->
-        <div class="rounded-2xl border border-[#242428] bg-[#141416] p-5 shadow-xl">
-          <div class="mb-3 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <i data-lucide="alert-triangle" class="w-4 h-4 text-[#f59e0b]"></i>
-              <h2 class="text-sm font-semibold text-white">Нужен JSON-файл</h2>
-            </div>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-[#1a1a1e] border border-[#2a2a2e] text-[#9a9a9a]">
-              Видео-инструкция
-            </span>
-          </div>
-
-          <a
-            href="https://youtube.com/shorts/ZxRm31oFMQw"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="relative block rounded-xl overflow-hidden border border-[#2a2a2e] bg-[#0d0d0d] aspect-[9/16] max-h-[460px]"
-            title="Открыть туториал на YouTube"
-          >
-            <iframe
-              id="tutorialVideo"
-              src="https://www.youtube.com/embed/ZxRm31oFMQw?rel=0&playsinline=1"
-              class="w-full h-full object-cover bg-black pointer-events-none"
-              title="Tutorial"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-            <span class="absolute inset-0"></span>
-          </a>
-        </div>
-
-        <!-- FAKE SAFETY / TRUST CARD -->
-        <div class="rounded-2xl border border-[#242428] bg-[#141416] p-5 shadow-xl">
-          <div class="flex items-center gap-2 mb-3">
-            <i data-lucide="shield-check" class="w-4 h-4 text-[#4ade80]"></i>
-            <h3 class="text-sm font-semibold text-white">Гарантия конкурса</h3>
-          </div>
-          <ul class="space-y-2.5 text-xs text-[#b0b0b0]">
-            <li class="flex items-start gap-2">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#4ade80] mt-0.5 shrink-0"></i>
-              <span>Выплата в течение 7 дней после проверки</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#4ade80] mt-0.5 shrink-0"></i>
-              <span>Более 14 000 успешных зачислений</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#4ade80] mt-0.5 shrink-0"></i>
-              <span>Поддержка 24/7 в официальном Discord</span>
-            </li>
-          </ul>
-        </div>
-
-      </aside>
-
-    </div>
   </div>
 
   <!-- FULL-SCREEN "SENT!" OVERLAY -->
