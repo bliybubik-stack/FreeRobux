@@ -8,73 +8,69 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="min-h-screen bg-[#0d0d0d] text-[#e8e8e8] antialiased selection:bg-[#3b82f6] selection:text-white flex items-center justify-center p-6">
+<body class="min-h-screen bg-[#0d0d0d] text-[#e8e8e8] antialiased selection:bg-[#3b82f6] selection:text-white flex justify-center p-4 sm:p-6">
 
-  <div class="w-full max-w-5xl space-y-8">
+  <div class="w-full max-w-5xl space-y-6">
 
-    <!-- TOP ROBLOX-STYLE HEADER / BANNER -->
-    <header class="relative rounded-2xl overflow-hidden border border-[#262626] bg-gradient-to-br from-[#16161a] via-[#111114] to-[#0d0d0d] p-6 sm:p-8 shadow-2xl">
-      <!-- Subtle grid glow -->
+    <!-- 1. TOP BANNER -->
+    <header class="relative rounded-2xl overflow-hidden border border-[#26262a] bg-gradient-to-br from-[#16161a] via-[#111114] to-[#0d0d0d] p-6 sm:p-8 shadow-2xl">
       <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 22px 22px;"></div>
       <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#3b82f6]/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/25 text-[11px] font-semibold text-[#60a5fa]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
-            ОФИЦИАЛЬНОЕ СОБЫТИЕ • 16+
-          </div>
-
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Конкурс на раздачу робуксов
-          </h1>
-
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#9a9a9a]">
-            <span class="flex items-center gap-1 text-[#d0d0d0] font-medium">
-              <span class="inline-block w-4 h-4 rounded-full bg-[#3b82f6]/30 border border-[#3b82f6]"></span>
-              tetzzik
-              <i data-lucide="badge-check" class="w-3.5 h-3.5 text-[#3b82f6]"></i>
-            </span>
-            <span>•</span>
-            <span>Обновлено сегодня</span>
-            <span>•</span>
-            <span class="text-[#4ade80] font-medium flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
-              Активно
-            </span>
-          </div>
+      <div class="relative z-10 text-center space-y-3">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/25 text-[11px] font-semibold text-[#60a5fa]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
+          ОФИЦИАЛЬНОЕ СОБЫТИЕ • 16+
         </div>
 
-        <!-- Fake live stats pills -->
-        <div class="flex flex-wrap sm:flex-col gap-2 sm:text-right">
-          <div class="px-3.5 py-2 rounded-lg bg-[#1a1a1e] border border-[#2a2a2e]">
-            <div class="text-[10px] uppercase tracking-wider text-[#8a8a8a]">Уже получили</div>
-            <div class="text-sm font-bold text-white flex items-center sm:justify-end gap-1.5">
-              <i data-lucide="users" class="w-3.5 h-3.5 text-[#3b82f6]"></i>
-              <span>14 382 игрока</span>
-            </div>
-          </div>
-          <div class="px-3.5 py-2 rounded-lg bg-[#1a1a1e] border border-[#2a2a2e]">
-            <div class="text-[10px] uppercase tracking-wider text-[#8a8a8a]">Выдано робуксов</div>
-            <div class="text-sm font-bold text-[#60a5fa] flex items-center sm:justify-end gap-1.5">
-              <i data-lucide="gem" class="w-3.5 h-3.5"></i>
-              <span>1 420 000 R$</span>
-            </div>
-          </div>
-        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Конкурс на раздачу робуксов
+        </h1>
+        <p class="text-xs text-[#9a9a9a] max-w-md mx-auto">
+          Успейте принять участие и получить свои робуксы. Выплата происходит автоматически после подтверждения.
+        </p>
       </div>
     </header>
+
+    <!-- 2. LIVE COUNTERS BELOW BANNER -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-[#242428] bg-[#141416] p-5 shadow-xl flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-[#8a8a8a] mb-1">Уже получили робуксы</div>
+          <div id="playersCounter" class="text-2xl font-extrabold text-white tracking-tight">14 382</div>
+          <div class="text-[11px] text-[#4ade80] mt-1 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse"></span>
+            <span>игроков • растёт в реальном времени</span>
+          </div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-[#3b82f6]/10 border border-[#3b82f6]/25 flex items-center justify-center">
+          <i data-lucide="users" class="w-5 h-5 text-[#60a5fa]"></i>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#242428] bg-[#141416] p-5 shadow-xl flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-[#8a8a8a] mb-1">Всего выдано робуксов</div>
+          <div id="robuxCounter" class="text-2xl font-extrabold text-[#60a5fa] tracking-tight">1 420 000 R$</div>
+          <div class="text-[11px] text-[#9a9a9a] mt-1">≈ $14 200 USD</div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-[#f59e0b]/10 border border-[#f59e0b]/25 flex items-center justify-center">
+          <i data-lucide="gem" class="w-5 h-5 text-[#f59e0b]"></i>
+        </div>
+      </div>
+    </section>
 
     <!-- MAIN TWO-COLUMN GRID -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- LEFT: FORM + REVIEWS -->
+      <!-- LEFT: CLAIM FORM + STEPS + REVIEWS -->
       <div class="lg:col-span-7 space-y-6">
 
         <!-- CLAIM FORM CARD -->
         <main id="loginContainer" class="rounded-2xl border border-[#242428] bg-[#141416] p-5 sm:p-6 shadow-xl">
           <form id="showcaseForm" class="space-y-5" novalidate>
 
+            <!-- Roblox logo + title -->
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
@@ -96,6 +92,22 @@
               <span class="text-[10px] font-semibold px-2 py-1 rounded bg-[#0f2419] text-[#4ade80] border border-[#1f5135]">
                 Шаг 1 из 2
               </span>
+            </div>
+
+            <!-- Steps mini tutorial -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded-lg bg-[#1a1a1e] border border-[#26262a] p-2.5">
+                <div class="text-[10px] font-bold text-[#60a5fa] mb-1">ШАГ 1</div>
+                <div class="text-[11px] text-[#c0c0c0] leading-snug">Введите юзернейм и данные</div>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1e] border border-[#26262a] p-2.5">
+                <div class="text-[10px] font-bold text-[#60a5fa] mb-1">ШАГ 2</div>
+                <div class="text-[11px] text-[#c0c0c0] leading-snug">Укажите сумму робуксов</div>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1e] border border-[#26262a] p-2.5">
+                <div class="text-[10px] font-bold text-[#60a5fa] mb-1">ШАГ 3</div>
+                <div class="text-[11px] text-[#c0c0c0] leading-snug">Удерживайте капчу и ждите</div>
+              </div>
             </div>
 
             <!-- Username Field -->
@@ -150,7 +162,7 @@
               </div>
             </div>
 
-            <!-- Mode Toggle Button (squeezed) -->
+            <!-- Mode Toggle Button -->
             <div class="-mt-3 flex justify-start">
               <button
                 type="button"
@@ -279,7 +291,7 @@
                   <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
                 </div>
               </div>
-              <p class="text-xs text-[#b0b0b0]">Пришли ровно за 2 дня, всё честно. Спасибо tetzzik!</p>
+              <p class="text-xs text-[#b0b0b0]">Пришли ровно за 2 дня, всё честно. Спасибо!</p>
             </div>
 
             <!-- Review 2 -->
