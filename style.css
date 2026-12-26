@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -93,22 +93,6 @@ body {
 
 .snake-delay-2::before,
 .snake-delay-2::after { animation-delay: -2.4s; }
-
-/* ===== SMOOTH CARD / COUNTER POLISH ===== */
-.rounded-2xl {
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-/* Subtle pulse for live counters */
-@keyframes counter-pop {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.025); }
-  100% { transform: scale(1); }
-}
-
-.counter-pop {
-  animation: counter-pop 0.35s ease;
-}
 
 /* ===== SUCCESS OVERLAY ===== */
 #successOverlay {
